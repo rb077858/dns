@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNS Admin - משתמשים</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="servers.html">שרתי DNS</a>
+      <a href="users.html" class="active">משתמשים</a>
+    </nav>
+    <button id="signOutBtn" class="secondary">התנתק</button>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>משתמשים מורשים (כניסה לאפליקציית האנדרואיד)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>אימייל</th>
+            <th>שם</th>
+            <th>סטטוס</th>
+            <th>פעולות</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>הוספת משתמש</h2>
+      <form id="addUserForm">
+        <label>אימייל Google</label>
+        <input id="newEmail" type="email" required placeholder="user@gmail.com" />
+        <label>שם (אופציונלי)</label>
+        <input id="newDisplayName" placeholder="שם תצוגה" />
+        <div style="margin-top:14px">
+          <button type="submit">הוסף משתמש</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="js/users.js"></script>
+</body>
+</html>

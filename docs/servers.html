@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DNS Admin - שרתים</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="servers.html" class="active">שרתי DNS</a>
+      <a href="users.html">משתמשים</a>
+    </nav>
+    <button id="signOutBtn" class="secondary">התנתק</button>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>שרתי DNS (NextDNS)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>שם</th>
+            <th>Hostname / צריכה</th>
+            <th>עדיפות</th>
+            <th>סטטוס</th>
+            <th>פעולות</th>
+          </tr>
+        </thead>
+        <tbody id="serversBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>הוספת שרת חדש</h2>
+      <form id="addServerForm">
+        <div class="row">
+          <div class="grow">
+            <label>שם תיאורי</label>
+            <input id="newName" required placeholder="לדוגמה: בית - חשבון 1" />
+          </div>
+          <div class="grow">
+            <label>NextDNS Profile ID</label>
+            <input id="newProfileId" required placeholder="לדוגמה: a1b2c3" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="grow">
+            <label>NextDNS API Key (אופציונלי, לשימוש עתידי)</label>
+            <input id="newApiKey" placeholder="לא חובה" />
+          </div>
+          <div style="width:140px">
+            <label>עדיפות</label>
+            <input id="newPriority" type="number" value="0" />
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <button type="submit">הוסף שרת</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script type="module" src="js/servers.js"></script>
+</body>
+</html>

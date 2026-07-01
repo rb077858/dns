@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'rb077858@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // A signed-in user counts as "allowed" only if the admin created a
+    // matching allowedUsers/{email} doc for them AND it is enabled.
+    function isAllowedUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/allowedUsers/$(request.auth.token.email))
+        && get(/databases/$(database)/documents/allowedUsers/$(request.auth.token.email)).data.enabled == true;
+    }
+
+    // Only the admin can manage the allow-list. A user may also read
+    // their own membership doc so the Android app can self-check status
+    // without needing a separate "am I allowed" collection.
+    match /allowedUsers/{email} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.token.email == email);
+      allow write: if isAdmin();
+    }
+
+    // Allowed users (and the admin) can read server info so the Android
+    // app can resolve which NextDNS profile to use. Only the admin can
+    // create/edit/delete servers or flip which one is active.
+    match /dnsServers/{serverId} {
+      allow read: if isAdmin() || isAllowedUser();
+      allow write: if isAdmin();
+
+      // NextDNS API keys live in an isolated subcollection so the broad
+      // "allowed users can read dnsServers" rule above never exposes them,
+      // even though nothing reads this yet (reserved for a future
+      // Cloud Function that auto-polls NextDNS usage per account).
+      match /private/{doc} {
+        allow read, write: if isAdmin();
+      }
+    }
+
+    // Small tunables (e.g. how often the app should poll for changes).
+    match /config/{docId} {
+      allow read: if isAdmin() || isAllowedUser();
+      allow write: if isAdmin();
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
